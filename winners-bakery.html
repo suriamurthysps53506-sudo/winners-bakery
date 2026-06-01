@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Winners Bakery & Confectionery – Freshly baked cakes, breads, snacks, and pastries. Order now or visit us today!">
+<meta name="keywords" content="bakery, cakes, bread, pastries, snacks, Winners Bakery, fresh baked goods">
+<title>Winners Bakery & Confectionery | Freshly Baked Happiness Every Day</title>
+
+<!-- Local Business Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Bakery",
+  "name": "Winners Bakery & Confectionery",
+  "telephone": "+919962528110",
+  "description": "Premium fresh bakery offering cakes, breads, snacks, and confectionery items.",
+  "priceRange": "₹₹",
+  "openingHours": ["Mo-Sa 07:00-21:00", "Su 08:00-20:00"]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  /* ===== CSS VARIABLES ===== */
+  :root {
+    --red: #C62828;
+    --red-dark: #8E0000;
+    --red-light: #EF5350;
+    --gold: #F4C542;
+    --gold-light: #FFF8E1;
+    --white: #FFFFFF;
+    --cream: #FFF9F4;
+    --gray-50: #FAFAFA;
+    --gray-100: #F5F5F5;
+    --gray-200: #EEEEEE;
+    --gray-600: #757575;
+    --gray-800: #212121;
+    --shadow-sm: 0 2px 8px rgba(198,40,40,0.08);
+    --shadow-md: 0 8px 30px rgba(0,0,0,0.10);
+    --shadow-lg: 0 20px 60px rgba(0,0,0,0.14);
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+
+  /* ===== RESET & BASE ===== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body { font-family: 'DM Sans', sans-serif; color: var(--gray-800); background: var(--white); overflow-x: hidden; }
+  img { max-width: 100%; display: block; }
+  a { text-decoration: none; color: inherit; }
+  ul { list-style: none; }
+
+  /* ===== TYPOGRAPHY ===== */
+  .playfair { font-family: 'Playfair Display', serif; }
+  h1,h2,h3 { font-family: 'Playfair Display', serif; line-height: 1.2; }
+  h1 { font-size: clamp(2rem, 6vw, 3.8rem); font-weight: 900; }
+  h2 { font-size: clamp(1.6rem, 4vw, 2.6rem); font-weight: 700; }
+  h3 { font-size: clamp(1.1rem, 2.5vw, 1.35rem); font-weight: 600; }
+
+  /* ===== LAYOUT ===== */
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+  section { padding: 80px 0; }
+
+  /* ===== BUTTONS ===== */
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px; border-radius: 50px; font-family: 'DM Sans', sans-serif; font-size: 0.95rem; font-weight: 600; cursor: pointer; border: none; transition: all 0.3s ease; text-transform: none; letter-spacing: 0.3px; }
+  .btn-primary { background: var(--red); color: var(--white); box-shadow: 0 4px 20px rgba(198,40,40,0.35); }
+  .btn-primary:hover { background: var(--red-dark); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(198,40,40,0.45); }
+  .btn-gold { background: var(--gold); color: var(--gray-800); box-shadow: 0 4px 20px rgba(244,197,66,0.4); }
+  .btn-gold:hover { background: #e6b32e; transform: translateY(-2px); }
+  .btn-outline { background: transparent; border: 2px solid var(--white); color: var(--white); }
+  .btn-outline:hover { background: var(--white); color: var(--red); }
+
+  /* ===== BADGES ===== */
+  .badge { display: inline-block; background: var(--gold-light); color: var(--red); font-size: 0.8rem; font-weight: 600; padding: 4px 14px; border-radius: 50px; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 12px; }
+
+  /* ===== SECTION HEADER ===== */
+  .section-header { text-align: center; margin-bottom: 54px; }
+  .section-header h2 { color: var(--gray-800); margin-bottom: 12px; }
+  .section-header p { color: var(--gray-600); font-size: 1.05rem; max-width: 560px; margin: 0 auto; line-height: 1.7; }
+  .divider { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 16px 0; }
+  .divider span { width: 40px; height: 2px; background: var(--red); border-radius: 2px; }
+  .divider span:first-child { width: 20px; }
+  .divider span:last-child { width: 20px; }
+  .divider .dot { width: 8px; height: 8px; background: var(--gold); border-radius: 50%; }
+
+  /* ===== NAVBAR ===== */
+  #navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: transparent; transition: all 0.4s ease; }
+  #navbar.scrolled { background: var(--white); box-shadow: 0 2px 20px rgba(0,0,0,0.1); }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; max-width: 1200px; margin: 0 auto; }
+  .nav-logo { display: flex; align-items: center; gap: 12px; }
+  .nav-logo img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 2px solid var(--white); transition: border-color 0.3s; }
+  #navbar.scrolled .nav-logo img { border-color: var(--red); }
+  .nav-logo-text .brand { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; color: var(--white); transition: color 0.3s; line-height: 1.1; }
+  .nav-logo-text .sub { font-size: 0.7rem; color: rgba(255,255,255,0.8); text-transform: uppercase; letter-spacing: 1px; transition: color 0.3s; }
+  #navbar.scrolled .nav-logo-text .brand { color: var(--red); }
+  #navbar.scrolled .nav-logo-text .sub { color: var(--gray-600); }
+  .nav-links { display: flex; gap: 32px; align-items: center; }
+  .nav-links a { font-size: 0.9rem; font-weight: 500; color: rgba(255,255,255,0.9); transition: color 0.3s; }
+  .nav-links a:hover { color: var(--gold); }
+  #navbar.scrolled .nav-links a { color: var(--gray-800); }
+  #navbar.scrolled .nav-links a:hover { color: var(--red); }
+  .nav-cta { background: var(--red); color: var(--white) !important; padding: 10px 22px; border-radius: 50px; font-weight: 600 !important; }
+  .nav-cta:hover { background: var(--red-dark); color: var(--white) !important; }
+  #navbar.scrolled .nav-cta { background: var(--red); color: var(--white) !important; }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 5px; }
+  .hamburger span { width: 24px; height: 2px; background: var(--white); border-radius: 2px; transition: all 0.3s; }
+  #navbar.scrolled .hamburger span { background: var(--gray-800); }
+  .mobile-menu { display: none; position: fixed; inset: 0; background: var(--white); z-index: 999; flex-direction: column; align-items: center; justify-content: center; gap: 32px; }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a { font-size: 1.4rem; font-weight: 600; color: var(--gray-800); }
+  .mobile-menu a:hover { color: var(--red); }
+  .mobile-menu-close { position: absolute; top: 24px; right: 24px; font-size: 2rem; cursor: pointer; color: var(--gray-800); background: none; border: none; }
+
+  /* ===== HERO ===== */
+  #hero { min-height: 100vh; position: relative; display: flex; align-items: center; overflow: hidden; }
+  .hero-bg { position: absolute; inset: 0; background: linear-gradient(135deg, #8E0000 0%, #C62828 40%, #D32F2F 70%, #B71C1C 100%); }
+  .hero-pattern { position: absolute; inset: 0; opacity: 0.06; background-image: radial-gradient(circle, #fff 1px, transparent 1px); background-size: 28px 28px; }
+  .hero-illustration { position: absolute; right: -40px; top: 50%; transform: translateY(-50%); width: 55%; height: 90%; opacity: 0.12; font-size: 28vw; display: flex; align-items: center; justify-content: center; pointer-events: none; user-select: none; }
+  .hero-content { position: relative; z-index: 2; max-width: 680px; color: var(--white); padding: 120px 20px 80px; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.15); backdrop-filter: blur(10px); color: var(--white); padding: 8px 18px; border-radius: 50px; font-size: 0.85rem; font-weight: 500; margin-bottom: 24px; border: 1px solid rgba(255,255,255,0.25); }
+  .hero-badge .dot { width: 8px; height: 8px; background: var(--gold); border-radius: 50%; animation: pulse 2s infinite; }
+  .hero-title { margin-bottom: 20px; line-height: 1.1; }
+  .hero-title em { font-style: normal; color: var(--gold); display: block; }
+  .hero-subtitle { font-size: 1.1rem; line-height: 1.7; color: rgba(255,255,255,0.85); margin-bottom: 40px; max-width: 500px; }
+  .hero-btns { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 48px; }
+  .hero-stats { display: flex; gap: 32px; flex-wrap: wrap; }
+  .hero-stat { text-align: center; }
+  .hero-stat .num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--gold); line-height: 1; }
+  .hero-stat .label { font-size: 0.8rem; color: rgba(255,255,255,0.7); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 4px; }
+  .hero-scroll { position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; color: rgba(255,255,255,0.6); font-size: 0.8rem; z-index: 2; }
+  .scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, rgba(255,255,255,0.6), transparent); animation: scrollAnim 2s ease-in-out infinite; }
+
+  /* ===== ABOUT ===== */
+  #about { background: var(--cream); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .about-visual { position: relative; }
+  .about-img-main { width: 100%; height: 440px; background: linear-gradient(145deg, #C62828, #8E0000); border-radius: var(--radius); display: flex; align-items: center; justify-content: center; font-size: 8rem; box-shadow: var(--shadow-lg); overflow: hidden; position: relative; }
+  .about-img-main::before { content: ''; position: absolute; inset: 0; background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="15" fill="rgba(255,255,255,0.05)"/><circle cx="80" cy="80" r="20" fill="rgba(255,255,255,0.05)"/><circle cx="80" cy="20" r="10" fill="rgba(255,255,255,0.04)"/></svg>'); }
+  .about-badge-float { position: absolute; bottom: -20px; right: -20px; background: var(--white); border-radius: var(--radius); padding: 20px 24px; box-shadow: var(--shadow-md); text-align: center; border-left: 4px solid var(--gold); }
+  .about-badge-float .num { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 700; color: var(--red); line-height: 1; }
+  .about-badge-float .text { font-size: 0.8rem; color: var(--gray-600); font-weight: 500; }
+  .about-text h2 { color: var(--gray-800); margin-bottom: 16px; }
+  .about-text p { color: var(--gray-600); line-height: 1.8; margin-bottom: 16px; }
+  .about-features { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; }
+  .about-feat { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; font-weight: 500; }
+  .about-feat .icon { width: 36px; height: 36px; background: var(--red); color: var(--white); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+
+
+  .product-img { height: 190px; display: flex; align-items: center; justify-content: center; font-size: 5rem; position: relative; overflow: hidden; }
+  .product-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.08), transparent); }
+  .product-tag { position: absolute; top: 12px; right: 12px; background: var(--red); color: var(--white); font-size: 0.7rem; font-weight: 600; padding: 3px 10px; border-radius: 50px; z-index: 2; }
+  .product-info { padding: 16px; }
+  .product-info h3 { font-size: 1rem; margin-bottom: 6px; }
+  .product-info p { font-size: 0.85rem; color: var(--gray-600); line-height: 1.5; }
+  .product-footer { padding: 12px 16px; border-top: 1px solid var(--gray-100); display: flex; align-items: center; justify-content: space-between; }
+  .product-price { font-family: 'Playfair Display', serif; font-weight: 700; color: var(--red); font-size: 1.05rem; }
+  .product-order { background: var(--red); color: var(--white); border: none; padding: 8px 16px; border-radius: 50px; font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: all 0.3s; font-family: 'DM Sans', sans-serif; }
+  .product-order:hover { background: var(--red-dark); }
+
+  /* ===== WHY CHOOSE ===== */
+  #why-choose { background: linear-gradient(135deg, var(--red-dark) 0%, var(--red) 100%); color: var(--white); position: relative; overflow: hidden; }
+  #why-choose::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle, rgba(255,255,255,0.04) 1px, transparent 1px); background-size: 30px 30px; }
+  #why-choose .section-header h2 { color: var(--white); }
+  #why-choose .section-header p { color: rgba(255,255,255,0.8); }
+  .features-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; position: relative; }
+  .feature-card { background: rgba(255,255,255,0.08); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.15); border-radius: var(--radius); padding: 32px 28px; transition: all 0.35s ease; }
+  .feature-card:hover { background: rgba(255,255,255,0.15); transform: translateY(-4px); }
+  .feat-icon { width: 60px; height: 60px; background: var(--gold); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; font-size: 1.8rem; margin-bottom: 20px; }
+  .feature-card h3 { color: var(--white); margin-bottom: 10px; font-size: 1.1rem; }
+  .feature-card p { color: rgba(255,255,255,0.75); font-size: 0.9rem; line-height: 1.7; }
+
+  /* ===== GALLERY ===== */
+  #gallery { background: var(--gray-50); }
+  .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: auto; gap: 16px; }
+  .gallery-item { border-radius: var(--radius-sm); overflow: hidden; cursor: pointer; position: relative; transition: all 0.4s ease; }
+  .gallery-item:hover { transform: scale(1.02); }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+  .gallery-item.tall { grid-row: span 2; }
+  .gallery-item.wide { grid-column: span 2; }
+  .gallery-thumb { width: 100%; height: 100%; min-height: 180px; display: flex; align-items: center; justify-content: center; font-size: 4rem; position: relative; }
+  .gallery-overlay { position: absolute; inset: 0; background: rgba(198,40,40,0.75); display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 2rem; opacity: 0; transition: all 0.3s; }
+
+  /* ===== TESTIMONIALS ===== */
+  #testimonials { background: var(--white); }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+  .testi-card { background: var(--white); border-radius: var(--radius); padding: 32px 28px; box-shadow: var(--shadow-md); border: 1px solid var(--gray-100); position: relative; }
+  .testi-card::before { content: '"'; font-family: 'Playfair Display', serif; font-size: 6rem; color: var(--red); opacity: 0.1; position: absolute; top: 10px; left: 24px; line-height: 1; }
+  .stars { display: flex; gap: 3px; color: var(--gold); font-size: 1.1rem; margin-bottom: 14px; }
+  .testi-text { font-size: 0.95rem; line-height: 1.8; color: var(--gray-600); margin-bottom: 22px; position: relative; }
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .testi-avatar { width: 46px; height: 46px; border-radius: 50%; background: linear-gradient(135deg, var(--red), var(--red-light)); display: flex; align-items: center; justify-content: center; color: var(--white); font-weight: 700; font-size: 1.1rem; flex-shrink: 0; }
+  .testi-name { font-weight: 600; font-size: 0.95rem; }
+  .testi-role { font-size: 0.8rem; color: var(--gray-600); }
+
+  /* ===== CONTACT ===== */
+  #contact { background: var(--cream); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+  .contact-info h2 { margin-bottom: 16px; }
+  .contact-info p { color: var(--gray-600); line-height: 1.8; margin-bottom: 32px; }
+  .contact-item { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 24px; }
+  .contact-icon { width: 48px; height: 48px; background: var(--red); color: var(--white); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
+  .contact-item-text strong { display: block; font-weight: 600; margin-bottom: 4px; }
+  .contact-item-text span { color: var(--gray-600); font-size: 0.9rem; }
+  .hours-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .hours-row { font-size: 0.85rem; color: var(--gray-600); }
+  .hours-row strong { color: var(--gray-800); }
+  .contact-form { background: var(--white); border-radius: var(--radius); padding: 40px; box-shadow: var(--shadow-md); }
+  .contact-form h3 { margin-bottom: 24px; font-size: 1.3rem; }
+  .form-group { margin-bottom: 20px; }
+  .form-group label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 8px; color: var(--gray-800); }
+  .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 14px 16px; border: 2px solid var(--gray-200); border-radius: var(--radius-sm); font-family: 'DM Sans', sans-serif; font-size: 0.95rem; outline: none; transition: border-color 0.3s; background: var(--white); color: var(--gray-800); }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--red); }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .map-container { margin-top: 32px; border-radius: var(--radius); overflow: hidden; height: 300px; background: var(--gray-200); position: relative; }
+  .map-placeholder { display: flex; align-items: center; justify-content: center; height: 100%; background: linear-gradient(135deg, #f5f5f5, #eeeeee); flex-direction: column; gap: 12px; color: var(--gray-600); font-size: 0.9rem; }
+  .map-placeholder span { font-size: 3rem; }
+  .map-placeholder a { background: var(--red); color: var(--white); padding: 10px 24px; border-radius: 50px; font-weight: 600; font-size: 0.9rem; }
+
+  /* ===== FOOTER ===== */
+  #footer { background: #1a0000; color: var(--white); padding: 60px 0 0; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 48px; }
+  .footer-brand { }
+  .footer-logo { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .footer-logo img { width: 50px; height: 50px; border-radius: 50%; border: 2px solid var(--red); }
+  .footer-logo-text .brand { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; color: var(--white); }
+  .footer-logo-text .sub { font-size: 0.7rem; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 1px; }
+  .footer-brand p { color: rgba(255,255,255,0.6); font-size: 0.9rem; line-height: 1.8; margin-bottom: 20px; }
+  .social-links { display: flex; gap: 10px; }
+  .social-link { width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.7); font-size: 1rem; transition: all 0.3s; }
+  .social-link:hover { background: var(--red); border-color: var(--red); color: var(--white); }
+  .footer-col h4 { font-size: 0.95rem; font-weight: 700; color: var(--gold); margin-bottom: 20px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .footer-col ul { }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul li a { color: rgba(255,255,255,0.6); font-size: 0.9rem; transition: color 0.3s; }
+  .footer-col ul li a:hover { color: var(--white); }
+  .footer-contact-item { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 14px; }
+  .footer-contact-item span:first-child { font-size: 1.1rem; }
+  .footer-contact-item p { color: rgba(255,255,255,0.6); font-size: 0.85rem; line-height: 1.6; }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding: 24px 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: gap; }
+  .footer-bottom p { color: rgba(255,255,255,0.4); font-size: 0.85rem; }
+  .footer-bottom a { color: var(--gold); }
+
+  /* ===== FLOATING BUTTONS ===== */
+  .fab-group { position: fixed; bottom: 24px; right: 24px; z-index: 900; display: flex; flex-direction: column; gap: 12px; align-items: flex-end; }
+  .fab { width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 20px rgba(0,0,0,0.25); transition: all 0.3s ease; font-size: 1.4rem; text-decoration: none; }
+  .fab-wa { background: #25D366; color: white; }
+  .fab-wa:hover { background: #128C7E; transform: scale(1.1); }
+  .fab-call { background: var(--red); color: white; }
+  .fab-call:hover { background: var(--red-dark); transform: scale(1.1); }
+
+  /* ===== ANNOUNCE BAR ===== */
+  .announce-bar { background: var(--gold); color: var(--gray-800); text-align: center; padding: 10px 20px; font-size: 0.85rem; font-weight: 600; }
+  .announce-bar a { color: var(--red); }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.7; transform: scale(1.3); } }
+  @keyframes scrollAnim { 0%, 100% { opacity: 1; } 50% { opacity: 0; transform: translateY(10px); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes float { 0%, 100% { transform: translateY(-50%); } 50% { transform: translateY(calc(-50% - 12px)); } }
+  .animate-in { opacity: 0; animation: fadeUp 0.7s forwards; }
+  .hero-content .hero-badge { animation: fadeUp 0.7s 0.1s forwards; opacity: 0; }
+  .hero-content .hero-title { animation: fadeUp 0.7s 0.25s forwards; opacity: 0; }
+  .hero-content .hero-subtitle { animation: fadeUp 0.7s 0.4s forwards; opacity: 0; }
+  .hero-content .hero-btns { animation: fadeUp 0.7s 0.55s forwards; opacity: 0; }
+  .hero-content .hero-stats { animation: fadeUp 0.7s 0.7s forwards; opacity: 0; }
+  .hero-illustration { animation: float 6s ease-in-out infinite; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    .about-grid { grid-template-columns: 1fr; }
+    .about-visual { display: none; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .gallery-item.wide { grid-column: span 1; }
+    .gallery-item.tall { grid-row: span 1; }
+  }
+  @media (max-width: 600px) {
+    section { padding: 60px 0; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-stats { gap: 20px; }
+    h1 { font-size: 2rem; }
+    .hero-btns .btn { padding: 12px 20px; font-size: 0.88rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Announcement Bar -->
+<div class="announce-bar">
+  🎂 Custom Cakes Available! Call <a href="tel:+919962528110">+91 99625 28110</a> to place your order today &nbsp;|&nbsp; Free delivery on orders above ₹500 🚚
+</div>
+
+<!-- Navbar -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <img src="data:image/jpeg;base64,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jGpTnxyzMuRn8KD2OSdYFXHO1mNdbhUmZx55EjBQexOP7f0Gv02CWGQMTeTFAaR+A5E95GcS5TudO0gfSKnSZmsMcFIBHKAU8QHZR/I/iT9MdtSdt4tNLX2yX7VdpaR3k8u7FzEuBgFQ2GIPv++AHbWFf7xT1N1pjVz1MMNVI6CKNB56k9x35HGR3+WNbew90Sxb1hkoKl6ijeXiYmqeMOgByQCME47H5A/PRDsC2kmFYLJxGzFpN8wl2QnS0AuJpXOyXMtKZ5vUZ3aW8FMPjMNgjFDqGWqt0YiWaiqEWMvGlbHJKvkOvE8Ayk9hjWYIqe81ENVLFGlRL+oCqMkD1/oNW2bI2RbNpQfZ9p2m220oGCkFGkTY7/ABGB37Z0TtNtHb9qjxb7RbaMjvS0kUAP90DWtWmpPOklZrN5PLebnkuH3DqFZuJX/oVr7Qlxo6W5MlNJT1LKsjLSRysVQegLheo9yMnI1A2rW0tI8iqFXlx7L6DWHraWlpaIp6+Fnox/e77eu4kmbkYFi5LFnb/hcHRhdNOnVr2Vs+y7VtUZSitkAgjJ/ExGSzn3ZiST8ydW9paImzauVuDRB96bbp7pbpbaJaCGWKNijEkjIbBBHrsQcEe4Pz1yGkoKukMlPTsKiU8ZsxjKv6blh8P9gNXCaIlrdUNWXHSqaKpqJpJGpCszyFnLMh7szHqScnJOTrW0RScTSCREkZQ2OPIoQw9iQcH/fXQ0RT98Xmzd3b8qlmghH2qnkVBNDLEy+WSOSyupHY9hjB/wBNezbnRDeV1r56OaS12N6tX8tq6qExTFM4DRxlWbPy5dcYAI0RGlpaSiJS0kBVRyQ4AB9SQOT/AC+WhpaSiK2LpGl5AkEoVeyIJSwHbHcds/n2Oij2HZKSwwXBQqpJIFLe/HABP7a6PREtVYQqFGABjAHQD+2ljFRHJCYpEDxsuArcewxrLRFJfqf4d9p7noFqoGNquEYHFaehhU7T6mJ/AZB99V9b42DuvbCNJfbHJFAO9fTgzwZ9M8O6j5Oo0S2lpaSiKWEksksjyysXlkJd3PUsT3J0BIFpKSlpaSiJNHaON/FNbqm3U7CeqiMbzzM6s2OW0Pj9WPbt2x9Mg9da6aBII9owBzHOAO2AAAPoNEUi0tLS0RLS0tLS0RLS0tLS0RLS0tLS0RLS0tLS0RLS0tLS0RLS0tLS0RLS0tLS0RLS0tLS0RLS0tLS0RLS0tLS0RLS0tLS0RLS0tLS0RLS0tLS0RLS0tLS0RLS0tLS0RLS0tLS0RLS0tLS0RLS0tLS0RLS0tLS0RLS0tLS0RLS0tLS0RLS0tLS0RLS0tLS0RLS0tLS0RLS0tLS0RLS0tLS0RLS0tLS0RLS0tLS0RLS0tLS0RLS0tLS0RLS0tLS0RLS0tLS0RLS0tLS0RLS0tLS0RLS0tLS0RLS0tLS0RLS0tLS0RLS0tLS0RLS0tLS0RLS0tLS0RLS0tLS0R/9k=" alt="Winners Bakery Logo">
+      <div class="nav-logo-text">
+        <div class="brand">Winners Bakery</div>
+        <div class="sub">& Confectionery</div>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#contact" class="nav-cta">Order Now</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-menu-close" onclick="toggleMenu()">✕</button>
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#gallery" onclick="toggleMenu()">Gallery</a>
+  <a href="#testimonials" onclick="toggleMenu()">Reviews</a>
+  <a href="#contact" onclick="toggleMenu()" style="color:var(--red); font-weight:700;">Order Now</a>
+  <a href="tel:+919962528110" class="btn btn-primary">📞 Call Us</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-illustration">🍰</div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <div class="dot"></div>
+        Fresh Baked Every Morning
+      </div>
+      <h1 class="hero-title">
+        Freshly Baked
+        <em>Happiness</em>
+        Every Day
+      </h1>
+      <p class="hero-subtitle">Delicious Cakes, Snacks, Breads, and Bakery Specialties Made Fresh for You. Taste the love in every bite.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn btn-gold">🛒 Order Now</a>
+        <a href="tel:+919962528110" class="btn btn-primary">📞 Call Us</a>
+        <a href="#contact" class="btn btn-outline">📍 Visit Store</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="num">500+</div>
+          <div class="label">Happy Customers</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num">50+</div>
+          <div class="label">Bakery Items</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num">100%</div>
+          <div class="label">Fresh Daily</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual">
+        <div class="about-img-main">🎂</div>
+        <div class="about-badge-float">
+          <div class="num">🏆</div>
+          <div class="text">Trusted Local Bakery</div>
+        </div>
+      </div>
+      <div class="about-text">
+        <span class="badge">Our Story</span>
+        <h2>More Than Just a Bakery — It's a Family Tradition</h2>
+        <div class="divider"><span></span><div class="dot"></div><span></span></div>
+        <p>At Winners Bakery & Confectionery, we believe that every baked good tells a story — a story of fresh ingredients, hand-crafted recipes, and a passion for quality that our customers have come to trust and love.</p>
+        <p>From our signature birthday cakes to our freshly pulled breads every morning, each item is prepared with care, hygiene, and a commitment to delivering the best flavors to your table.</p>
+        <p>We take pride in serving our community with affordable, hygienic, and delicious bakery products that bring joy to every occasion — big or small.</p>
+        <div class="about-features">
+          <div class="about-feat"><div class="icon">🌾</div>Fresh Ingredients</div>
+          <div class="about-feat"><div class="icon">🧼</div>Hygienic Kitchen</div>
+          <div class="about-feat"><div class="icon">💰</div>Affordable Prices</div>
+          <div class="about-feat"><div class="icon">🎂</div>Custom Orders</div>
+        </div>
+        <div style="margin-top:32px;">
+          <a href="tel:+919962528110" class="btn btn-primary">📞 +91 99625 28110</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ===== WHY CHOOSE ===== -->
+<section id="why-choose">
+  <div class="container">
+    <div class="section-header">
+      <span class="badge" style="background:rgba(244,197,66,0.2);color:var(--gold);">Why Us</span>
+      <h2>Why Choose Winners Bakery?</h2>
+      <div class="divider"><span style="background:rgba(255,255,255,0.3)"></span><div class="dot"></div><span style="background:rgba(255,255,255,0.3)"></span></div>
+      <p>We go above and beyond to make every product special — from the oven to your hands.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feat-icon">☀️</div>
+        <h3>Freshly Baked Daily</h3>
+        <p>Every item on our menu is baked fresh every morning. We never serve yesterday's products — only today's best.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feat-icon">🌾</div>
+        <h3>Premium Ingredients</h3>
+        <p>We source the finest flours, dairy, and flavors to ensure every bite is rich, wholesome, and consistently delicious.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feat-icon">💰</div>
+        <h3>Affordable Prices</h3>
+        <p>Great taste shouldn't cost a fortune. Our pricing ensures everyone in the community can enjoy quality baked goods.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feat-icon">🧼</div>
+        <h3>Hygienic Preparation</h3>
+        <p>Our kitchen follows strict food safety standards. Clean hands, clean surfaces, and fresh products — always.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feat-icon">🎨</div>
+        <h3>Custom Cake Orders</h3>
+        <p>Dream cake? We'll make it! Share your idea and our talented decorators will bring your vision to life beautifully.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feat-icon">❤️</div>
+        <h3>Friendly Service</h3>
+        <p>We treat every customer like family. Come in for a warm smile, helpful advice, and a great bakery experience.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALLERY ===== -->
+<section id="gallery">
+  <div class="container">
+    <div class="section-header">
+      <span class="badge">Gallery</span>
+      <h2>From Our Bakery to You</h2>
+      <div class="divider"><span></span><div class="dot"></div><span></span></div>
+      <p>A glimpse into the delicious world of Winners Bakery — fresh, beautiful, and made with love.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item tall">
+        <div class="gallery-thumb" style="background:linear-gradient(145deg,#FFCDD2,#EF9A9A);height:100%;">🎂</div>
+        <div class="gallery-overlay">🔍</div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-thumb" style="background:linear-gradient(145deg,#FFF9C4,#FFEE58);">🍞</div>
+        <div class="gallery-overlay">🔍</div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-thumb" style="background:linear-gradient(145deg,#FCE4EC,#F48FB1);">🥐</div>
+        <div class="gallery-overlay">🔍</div>
+      </div>
+      <div class="gallery-item wide">
+        <div class="gallery-thumb" style="background:linear-gradient(145deg,#E8F5E9,#A5D6A7);min-height:200px;">🥳 Celebrations & Events</div>
+        <div class="gallery-overlay">🔍</div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-thumb" style="background:linear-gradient(145deg,#F3E5F5,#CE93D8);">🍰</div>
+        <div class="gallery-overlay">🔍</div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-thumb" style="background:linear-gradient(145deg,#E3F2FD,#90CAF9);">🧁</div>
+        <div class="gallery-overlay">🔍</div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-thumb" style="background:linear-gradient(145deg,#FFF3E0,#FFB74D);">🍩</div>
+        <div class="gallery-overlay">🔍</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section id="testimonials">
+  <div class="container">
+    <div class="section-header">
+      <span class="badge">Reviews</span>
+      <h2>What Our Customers Say</h2>
+      <div class="divider"><span></span><div class="dot"></div><span></span></div>
+      <p>Real reviews from real customers who love every bite from Winners Bakery.</p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">The birthday cake I ordered was absolutely stunning! The design was exactly what I wanted, and the taste was out of this world. My daughter loved it so much she asked for the same next year!</p>
+        <div class="testi-author">
+          <div class="testi-avatar">P</div>
+          <div><div class="testi-name">Priya Sharma</div><div class="testi-role">Regular Customer</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">Best bakery in town! I've been buying their fresh bread every morning for two years. It's always soft, fragrant, and perfect. The staff is super friendly too!</p>
+        <div class="testi-author">
+          <div class="testi-avatar">R</div>
+          <div><div class="testi-name">Rajan Pillai</div><div class="testi-role">Daily Customer</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">Ordered a custom designer cake for our anniversary and it exceeded all expectations. The team was helpful, responsive, and delivered on time. Absolutely recommend Winners!</p>
+        <div class="testi-author">
+          <div class="testi-avatar">A</div>
+          <div><div class="testi-name">Anitha & Suresh</div><div class="testi-role">Special Order Customer</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★☆</div>
+        <p class="testi-text">Their puffs and sandwiches are my go-to evening snacks. Fresh, hot, and so flavorful. Affordable too — I always pick up a box of cookies on my way home from work.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">K</div>
+          <div><div class="testi-name">Karthik M.</div><div class="testi-role">Snack Enthusiast</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">We got cupcakes and pastries for our office event and everyone loved them! The presentation was beautiful and the flavors were incredible. Will definitely order again!</p>
+        <div class="testi-author">
+          <div class="testi-avatar">M</div>
+          <div><div class="testi-name">Meena Joseph</div><div class="testi-role">Corporate Client</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">The hygiene and freshness here is unmatched. I've never found stale products at Winners Bakery. The owners genuinely care about quality and it shows in every single item.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">S</div>
+          <div><div class="testi-name">Sundaram K.</div><div class="testi-role">Health-Conscious Customer</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact">
+  <div class="container">
+    <div class="section-header">
+      <span class="badge">Get In Touch</span>
+      <h2>Visit Us or Place an Order</h2>
+      <div class="divider"><span></span><div class="dot"></div><span></span></div>
+      <p>We'd love to hear from you! Call us, WhatsApp us, or walk right in.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div class="contact-item-text">
+            <strong>Phone & WhatsApp</strong>
+            <a href="tel:+919962528110" style="color:var(--red);font-weight:600;font-size:1.05rem;">+91 99625 28110</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">⏰</div>
+          <div class="contact-item-text">
+            <strong>Business Hours</strong>
+            <div class="hours-grid">
+              <div class="hours-row"><strong>Mon – Sat</strong></div>
+              <div class="hours-row">7:00 AM – 9:00 PM</div>
+              <div class="hours-row"><strong>Sunday</strong></div>
+              <div class="hours-row">8:00 AM – 8:00 PM</div>
+            </div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🎂</div>
+          <div class="contact-item-text">
+            <strong>Custom Cake Orders</strong>
+            <span>Call 48 hours in advance for custom cakes. We love special requests!</span>
+          </div>
+        </div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:8px;">
+          <a href="tel:+919962528110" class="btn btn-primary">📞 Call Now</a>
+          <a href="https://wa.me/919962528110?text=Hi! I'd like to place an order from Winners Bakery" target="_blank" class="btn btn-gold">💬 WhatsApp</a>
+        </div>
+        <div class="map-container">
+          <div class="map-placeholder">
+            <span>📍</span>
+            <p>Winners Bakery & Confectionery</p>
+            <a href="https://www.google.com/maps/search/Winners+Bakery" target="_blank">Open in Google Maps</a>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <h3>Send Us a Message</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" placeholder="e.g. Priya Sharma">
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" placeholder="+91 XXXXX XXXXX">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>What are you interested in?</label>
+          <select>
+            <option>Birthday Cake Order</option>
+            <option>Custom / Designer Cake</option>
+            <option>Anniversary Cake</option>
+            <option>Bulk Order (Snacks / Bakery)</option>
+            <option>Corporate / Event Catering</option>
+            <option>General Inquiry</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message / Order Details</label>
+          <textarea placeholder="Tell us about your order — flavour, size, date needed, design ideas..."></textarea>
+        </div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="submitForm()">🚀 Send Message</button>
+        <p style="text-align:center;font-size:0.8rem;color:var(--gray-600);margin-top:12px;">We'll get back to you within a few hours!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <img src="data:image/jpeg;base64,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" alt="Logo">
+          <div class="footer-logo-text">
+            <div class="brand">Winners Bakery</div>
+            <div class="sub">& Confectionery</div>
+          </div>
+        </div>
+        <p>Your neighbourhood premium bakery offering freshly baked happiness every single day. Quality, hygiene, and taste — guaranteed.</p>
+        <div class="social-links">
+          <a href="#" class="social-link" title="Facebook">f</a>
+          <a href="#" class="social-link" title="Instagram">📷</a>
+          <a href="https://wa.me/919962528110" class="social-link" title="WhatsApp">💬</a>
+          <a href="tel:+919962528110" class="social-link" title="Call">📞</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#hero">🏠 Home</a></li>
+          <li><a href="#about">📖 About Us</a></li>
+          <li><a href="#products">🎂 Products</a></li>
+          <li><a href="#gallery">🖼 Gallery</a></li>
+          <li><a href="#testimonials">⭐ Reviews</a></li>
+          <li><a href="#contact">📍 Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Our Products</h4>
+        <ul>
+          <li><a href="#products">🎂 Birthday Cakes</a></li>
+          <li><a href="#products">🎨 Custom Cakes</a></li>
+          <li><a href="#products">🍞 Fresh Bread</a></li>
+          <li><a href="#products">🥐 Puffs & Snacks</a></li>
+          <li><a href="#products">🍩 Donuts</a></li>
+          <li><a href="#products">🧁 Cupcakes</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="footer-contact-item">
+          <span>📞</span>
+          <p><a href="tel:+919962528110" style="color:var(--gold);">+91 99625 28110</a></p>
+        </div>
+        <div class="footer-contact-item">
+          <span>💬</span>
+          <p><a href="https://wa.me/919962528110" style="color:var(--gold);">WhatsApp Us</a></p>
+        </div>
+        <div class="footer-contact-item">
+          <span>⏰</span>
+          <p>Mon–Sat: 7AM – 9PM<br>Sunday: 8AM – 8PM</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Winners Bakery & Confectionery. All rights reserved. | Made with ❤️ for our customers</p>
+      <p><a href="#hero">Back to top ↑</a></p>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== FLOATING BUTTONS ===== -->
+<div class="fab-group">
+  <a href="https://wa.me/919962528110?text=Hi! I'd like to order from Winners Bakery" target="_blank" class="fab fab-wa" title="WhatsApp Us">💬</a>
+  <a href="tel:+919962528110" class="fab fab-call" title="Call Us">📞</a>
+</div>
+
+<script>
+  // Navbar scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) navbar.classList.add('scrolled');
+    else navbar.classList.remove('scrolled');
+  });
+
+  // Mobile menu
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  // Product filter
+  function filterProducts(cat, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.product-card').forEach(card => {
+      if (cat === 'all' || card.dataset.cat === cat) {
+        card.style.display = '';
+        card.style.animation = 'fadeUp 0.4s forwards';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  // Order now button
+  function orderNow(item) {
+    const msg = encodeURIComponent(`Hi! I'd like to order ${item} from Winners Bakery. Please let me know the details.`);
+    window.open(`https://wa.me/919962528110?text=${msg}`, '_blank');
+  }
+
+  // Contact form
+  function submitForm() {
+    const btn = event.target;
+    btn.textContent = '✅ Message Sent!';
+    btn.style.background = '#2e7d32';
+    setTimeout(() => {
+      btn.textContent = '🚀 Send Message';
+      btn.style.background = '';
+    }, 3000);
+  }
+
+  // Smooth reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.product-card, .feature-card, .testi-card, .gallery-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
